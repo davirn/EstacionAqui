@@ -51,36 +51,6 @@ O **EstacionAqui** e uma plataforma web e mobile que conecta motoristas a estaci
 - GitHub Actions (CI/CD)
 - Nginx
 
-## Estrutura de Pastas
-
-```
-EstacionAqui/
-├── backend/          # API REST - Spring Boot
-│   ├── src/main/java/com/estacionaqui/
-│   │   ├── config/       # Configuracoes (Security, Swagger)
-│   │   ├── controller/   # Controllers REST
-│   │   ├── dto/          # Data Transfer Objects
-│   │   ├── entity/       # Entidades JPA
-│   │   ├── enums/        # Enumeracoes
-│   │   ├── security/     # JWT, filtros
-│   │   └── service/      # Regras de negocio
-│   └── src/main/resources/
-│       ├── db/migration/ # Scripts Flyway
-│       └── application.yml
-├── frontend/         # SPA - React + Vite + TypeScript
-│   └── src/
-│       ├── components/   # Componentes reutilizaveis
-│       ├── pages/        # Paginas da aplicacao
-│       ├── services/     # Integracao com a API
-│       ├── stores/       # Zustand stores
-│       └── types/        # Tipos TypeScript
-├── docs/             # Documentacao
-├── infra/            # Nginx, scripts
-├── .github/          # Actions CI/CD, templates de issue
-├── docker-compose.yml
-└── docker-compose.dev.yml
-```
-
 ## Instalacao e Execucao
 
 ### Pre-requisitos
@@ -112,34 +82,6 @@ cd backend && ./mvnw spring-boot:run
 cd frontend && npm install && npm run dev
 ```
 
-## Convencao de Branches
-
-```
-main        - Producao (protegida)
-develop     - Desenvolvimento
-feature/    - Novas funcionalidades
-fix/        - Correcao de bugs
-hotfix/     - Correcao urgente em producao
-docs/       - Documentacao
-```
-
-Exemplos:
-```bash
-git checkout -b feature/autenticacao-jwt
-git checkout -b fix/calculo-tarifa
-git checkout -b docs/documentacao-api
-```
-
-## Convencao de Commits
-
-```
-feat(escopo): descricao curta
-fix(escopo): corrigir bug X
-docs: atualizar README
-test(auth): adicionar testes de login
-chore: atualizar dependencias
-```
-
 ## Roadmap
 
 - Sprint 0 - Setup e planejamento
@@ -151,13 +93,13 @@ chore: atualizar dependencias
 
 ## Equipe
 
-| Nome | Papel |
-|------|-------|
-| [Nome 1] | Tech Lead / Backend |
-| [Nome 2] | Backend Developer |
-| [Nome 3] | Frontend Developer |
-| [Nome 4] | Mobile Developer |
-| [Nome 5] | DevOps / Full Stack |
+| Nome             | Papel               |
+|------------------|---------------------|
+| Jose Osmar       | Tech Lead / Backend |
+| Davi Rocha       | Backend Developer   |
+| Vivian Lyvia     | Frontend Developer  |
+| Lucca Bueno      | Mobile Developer    |
+| Samuel de Morais | DevOps / Full Stack |
 
 ## Licenca
 
@@ -190,16 +132,6 @@ Desenvolvido pela equipe EstacionAqui
 | RF-13 | O sistema deve permitir cancelamento de reserva com política de reembolso | Média | 3 |
 | RF-14 | O sistema deve processar pagamentos via cartão de crédito, débito e Pix | Alta | 3 |
 | RF-15 | O sistema deve emitir recibo/comprovante de pagamento | Média | 3 |
-| RF-16 | O sistema deve exibir histórico de reservas e pagamentos do motorista | Média | 3 |
-| RF-17 | O sistema deve permitir cadastro de múltiplos veículos por usuário | Média | 2 |
-| RF-18 | O operador deve poder cadastrar e gerenciar seu estacionamento | Alta | 2 |
-| RF-19 | O operador deve poder configurar tarifas, horários e tipos de vagas | Alta | 2 |
-| RF-20 | O operador deve poder visualizar o mapa de ocupação em tempo real | Alta | 2 |
-| RF-21 | O sistema deve enviar notificações de confirmação, lembrete e expiração de reserva | Média | 4 |
-| RF-22 | O administrador deve ter acesso a dashboard com métricas da plataforma | Média | 4 |
-| RF-23 | O administrador deve poder gerenciar usuários e estacionamentos cadastrados | Média | 4 |
-| RF-24 | O sistema deve gerar relatórios financeiros para operadores | Baixa | 4 |
-| RF-25 | O sistema deve suportar avaliação do estacionamento pelo motorista após uso | Baixa | 5 |
 
 ---
 
@@ -214,14 +146,7 @@ Desenvolvido pela equipe EstacionAqui
 | RNF-05 | Toda comunicação deve usar HTTPS/TLS 1.2+ | Segurança | Certificado SSL válido em produção |
 | RNF-06 | Tokens JWT devem expirar em 24h (access) e 7 dias (refresh) | Segurança | Tokens expirados rejeitados pela API |
 | RNF-07 | O sistema deve estar em conformidade com a LGPD | Legal | Dados pessoais criptografados, consentimento registrado |
-| RNF-08 | O frontend deve carregar em menos de 3 segundos em conexão 4G | Desempenho | Lighthouse Performance Score > 80 |
-| RNF-09 | A interface deve ser responsiva para mobile, tablet e desktop | Usabilidade | Funcional em telas de 320px a 1920px |
-| RNF-10 | O código deve ter cobertura mínima de 70% por testes unitários | Qualidade | Relatório de cobertura gerado no CI |
-| RNF-11 | O sistema deve usar cache Redis para consultas frequentes de estacionamentos | Desempenho | TTL de 60s para listagem de vagas |
-| RNF-12 | O banco de dados deve ter backup automático diário | Confiabilidade | Backup retido por 30 dias |
-| RNF-13 | Logs de erros críticos devem ser monitorados e alertados | Observabilidade | Alerta em menos de 5 minutos após falha crítica |
-| RNF-14 | A API deve seguir os padrões REST e ser documentada via Swagger | Manutenibilidade | 100% dos endpoints documentados |
-| RNF-15 | O sistema deve suportar internacionalização (pt-BR como padrão) | Usabilidade | Textos e formatos de data/moeda em pt-BR |
+| RNF-08 | A interface deve ser responsiva para mobile, tablet e desktop | Usabilidade | Funcional em telas de 320px a 1920px |
 
 ---
 
@@ -242,11 +167,11 @@ O MVP do EstacionAqui representa a versão mínima funcional que entrega valor r
 ### 🟡 MVP 2 — Produto Completo (Sprint 3)
 > **Meta:** Experiência de pagamento e histórico completos
 
-- [ ] Pagamento online via Pix e cartão
-- [ ] Check-out automático com cálculo de valor final
-- [ ] Histórico de reservas e comprovantes
-- [ ] Cancelamento de reserva com reembolso
-- [ ] Notificações de confirmação por e-mail
+- [x] Pagamento online via Pix e cartão
+- [x] Check-out automático com cálculo de valor final
+- [x] Histórico de reservas e comprovantes
+- [x] Cancelamento de reserva com reembolso
+- [x] Notificações de confirmação por e-mail
 
 ### 🔵 MVP 3 — Produto Escalável (Sprints 4 e 5)
 > **Meta:** Plataforma pronta para crescimento**
@@ -273,30 +198,24 @@ O MVP do EstacionAqui representa a versão mínima funcional que entrega valor r
 | US-06 | reservar uma vaga | selecionar data, horário e duração da minha permanência | garantir meu espaço com antecedência | Reserva confirmada com QR Code gerado e e-mail enviado | 🔴 Alta |
 | US-07 | pagar minha reserva online | utilizar cartão de crédito, débito ou Pix | não precisar andar com dinheiro físico | Pagamento processado, comprovante gerado e status atualizado | 🔴 Alta |
 | US-08 | cancelar uma reserva | desistir da reserva caso mude de planos | não ser cobrado indevidamente | Reserva cancelada, reembolso iniciado conforme política | 🟡 Média |
-| US-09 | fazer check-in | apresentar meu QR Code na entrada | confirmar minha chegada de forma ágil | Leitura do QR Code confirma reserva e registra horário de entrada | 🔴 Alta |
-| US-10 | fazer check-out | registrar minha saída do estacionamento | encerrar minha permanência e ser cobrado corretamente | Valor final calculado, pagamento processado, vaga liberada | 🔴 Alta |
-| US-11 | ver meu histórico | consultar todas as minhas reservas anteriores | acompanhar meus gastos e revisar comprovantes | Lista com filtros de data, status e valor; download do comprovante | 🟡 Média |
-| US-12 | cadastrar meus veículos | salvar placa, modelo e marca dos meus carros | agilizar futuras reservas sem redigitar as informações | Veículos listados no perfil, selecionáveis na hora da reserva | 🟡 Média |
-| US-13 | receber notificações | ser alertado sobre confirmação, lembrete e expiração | não perder minha reserva ou ser surpreendido | Push notification e e-mail enviados nos momentos certos | 🟡 Média |
-| US-14 | avaliar o estacionamento | dar uma nota e comentário após minha visita | ajudar outros motoristas a escolherem melhor | Avaliação salva e exibida na página do estacionamento | 🟢 Baixa |
 
 ### 🏢 Operador de Estacionamento
 
 | ID | Como operador... | Quero... | Para... | Critérios de Aceitação | Prioridade |
 |----|-----------------|----------|---------|------------------------|------------|
-| US-15 | cadastrar meu estacionamento | informar endereço, preço, horário e fotos | disponibilizá-lo na plataforma para reservas | Estacionamento visível no mapa após aprovação | 🔴 Alta |
-| US-16 | configurar minhas vagas | definir quantidade, tipos e localização (mapa interno) | representar fielmente meu estacionamento | Mapa de vagas criado com tipos: comum, PCD, elétrico, moto | 🔴 Alta |
-| US-17 | definir tarifas | configurar preço por hora, por dia e tarifas especiais | cobrar corretamente pelos diferentes períodos | Tarifas salvas e aplicadas automaticamente nas reservas | 🔴 Alta |
-| US-18 | ver ocupação em tempo real | acompanhar quais vagas estão livres, ocupadas ou reservadas | gerenciar meu estacionamento com eficiência | Painel com mapa atualizado a cada 30 segundos | 🔴 Alta |
-| US-19 | ver relatório financeiro | consultar receita diária, semanal e mensal | acompanhar o faturamento do meu negócio | Dashboard com gráficos e opção de exportar em CSV | 🟡 Média |
-| US-20 | gerenciar reservas | ver, confirmar ou cancelar reservas do dia | ter controle total sobre a operação | Lista de reservas com filtros e ação de cancelamento | 🟡 Média |
+| US-09 | cadastrar meu estacionamento | informar endereço, preço, horário e fotos | disponibilizá-lo na plataforma para reservas | Estacionamento visível no mapa após aprovação | 🔴 Alta |
+| US-10 | configurar minhas vagas | definir quantidade, tipos e localização (mapa interno) | representar fielmente meu estacionamento | Mapa de vagas criado com tipos: comum, PCD, elétrico, moto | 🔴 Alta |
+| US-11 | definir tarifas | configurar preço por hora, por dia e tarifas especiais | cobrar corretamente pelos diferentes períodos | Tarifas salvas e aplicadas automaticamente nas reservas | 🔴 Alta |
+| US-12 | ver ocupação em tempo real | acompanhar quais vagas estão livres, ocupadas ou reservadas | gerenciar meu estacionamento com eficiência | Painel com mapa atualizado a cada 30 segundos | 🔴 Alta |
+| US-13 | ver relatório financeiro | consultar receita diária, semanal e mensal | acompanhar o faturamento do meu negócio | Dashboard com gráficos e opção de exportar em CSV | 🟡 Média |
+| US-14 | gerenciar reservas | ver, confirmar ou cancelar reservas do dia | ter controle total sobre a operação | Lista de reservas com filtros e ação de cancelamento | 🟡 Média |
 
 ### 🛡️ Administrador da Plataforma
 
 | ID | Como administrador... | Quero... | Para... | Critérios de Aceitação | Prioridade |
 |----|----------------------|----------|---------|------------------------|------------|
-| US-21 | acessar o dashboard | ver métricas gerais da plataforma | tomar decisões estratégicas baseadas em dados | Gráficos de usuários, reservas, receita e estacionamentos ativos | 🟡 Média |
-| US-22 | gerenciar usuários | listar, editar, bloquear e excluir contas | manter a plataforma segura e organizada | CRUD completo com filtros de busca e exportação | 🟡 Média |
-| US-23 | aprovar estacionamentos | revisar e aprovar novos cadastros de operadores | garantir qualidade antes de publicar na plataforma | Fluxo de aprovação com notificação ao operador | 🟡 Média |
-| US-24 | acessar logs de transações | auditar pagamentos e reservas | investigar problemas e garantir conformidade | Lista de transações com filtros de data, valor e status | 🟢 Baixa |
+| US-15 | acessar o dashboard | ver métricas gerais da plataforma | tomar decisões estratégicas baseadas em dados | Gráficos de usuários, reservas, receita e estacionamentos ativos | 🟡 Média |
+| US-16 | gerenciar usuários | listar, editar, bloquear e excluir contas | manter a plataforma segura e organizada | CRUD completo com filtros de busca e exportação | 🟡 Média |
+| US-17 | aprovar estacionamentos | revisar e aprovar novos cadastros de operadores | garantir qualidade antes de publicar na plataforma | Fluxo de aprovação com notificação ao operador | 🟡 Média |
+| US-18 | acessar logs de transações | auditar pagamentos e reservas | investigar problemas e garantir conformidade | Lista de transações com filtros de data, valor e status | 🟢 Baixa |
 
